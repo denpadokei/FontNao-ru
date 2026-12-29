@@ -28,7 +28,7 @@ namespace FontNao_ru.Patch
                         levelCell._songNameText.enableAutoSizing = true;
                         levelCell._songNameText.fontSizeMax = 4f;
                         levelCell._songNameText.fontSizeMin = 2.5f;
-                        levelCell._songNameText.enableWordWrapping = false;
+                        levelCell._songNameText.textWrappingMode = TextWrappingModes.NoWrap;
                         levelCell._songNameText.overflowMode = TextOverflowModes.Ellipsis;
                     }
                 }

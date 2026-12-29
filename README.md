@@ -15,14 +15,14 @@ Beat Saber のフォントを差し替える MOD です。`UserData` に置い�
 
 | 項目 | 内容 |
 | --- | --- |
-| Beat Saber | 1.42.0 |
-| 依存 MOD | BSIPA 4.3.7 / BeatSaberMarkupLanguage 1.14.1 / BS Utils 1.14.3 |
+| Beat Saber | 1.44.1 / 1.47.0 |
+| 依存 MOD | BSIPA 4.3.7 以降 / BeatSaberMarkupLanguage 1.14.1 以降 / BS Utils 1.14.3 以降 |
 
 ## インストール
 
-1. Beat Saber を 1.42.0 に合わせる (BSManager などのバージョン管理ツールを推奨)
+1. Beat Saber を 1.44.1 または 1.47.0 に合わせる (BSManager などのバージョン管理ツールを推奨)
 2. BSIPA と上記の依存 MOD をインストールする
-3. [Releases](https://github.com/denpadokei/FontNao-ru/releases) から `FontNao_ru-0.2.1-bs1.42.0.zip` をダウンロードし、`Plugins` フォルダをゲームフォルダへ上書きコピーする
+3. [Releases](https://github.com/denpadokei/FontNao-ru/releases) から `FontNao_ru-0.2.2-bs1.47.0.zip` をダウンロードし、`Plugins` フォルダをゲームフォルダへ上書きコピーする
 
 ## 使い方
 
