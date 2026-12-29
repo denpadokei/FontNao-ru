@@ -78,9 +78,9 @@ jobs:
           game-version: ${{ steps.manifest.outputs.game-version }}
           additional-dependencies: |
             {
-              "BSIPA": "4.3.7",
-              "BSUtils": "1.14.3",
-              "BeatSaberMarkupLanguage": "1.14.2"
+              "BSIPA": "4.3.8",
+              "BS Utils": "1.14.4",
+              "BeatSaberMarkupLanguage": "1.14.4"
             }
 
       - name: Build Release
