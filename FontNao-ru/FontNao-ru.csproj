@@ -63,7 +63,7 @@
       <HintPath>$(BeatSaberDir)\Plugins\BS_Utils.dll</HintPath>
       <SpecificVersion>False</SpecificVersion>
     </Reference>
-    <Reference Include="Interactable, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="Interactable, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL" Condition="Exists('$(BeatSaberDir)\Beat Saber_Data\Managed\Interactable.dll')">
       <Private>False</Private>
       <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Interactable.dll</HintPath>
       <SpecificVersion>False</SpecificVersion>

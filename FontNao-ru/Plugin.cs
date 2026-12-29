@@ -7,6 +7,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using TMPro;
@@ -60,9 +61,51 @@ namespace FontNao_ru
             Plugin.Log?.Debug("Logger initialized.");
         }
 
-        private void BSEvents_lateMenuSceneLoadedFresh(ScenesTransitionSetupDataSO obj)
+        private void BSEvents_lateMenuSceneLoadedFresh(object obj)
         {
             _ = FontLoader.Instance.StartCoroutine(ChangeFonts());
+        }
+
+        private Delegate lateMenuSceneLoadedFreshHandler;
+
+        private void SubscribeLateMenuSceneLoadedFresh()
+        {
+            try {
+                var eventInfo = typeof(BSEvents).GetEvent("lateMenuSceneLoadedFresh", BindingFlags.Public | BindingFlags.Static);
+                if (eventInfo == null) {
+                    Plugin.Log?.Warn("BSEvents.lateMenuSceneLoadedFresh event was not found.");
+                    return;
+                }
+                var handlerType = eventInfo.EventHandlerType;
+                var param = Expression.Parameter(handlerType.GetGenericArguments()[0], "obj");
+                var method = typeof(Plugin).GetMethod(nameof(BSEvents_lateMenuSceneLoadedFresh), BindingFlags.NonPublic | BindingFlags.Instance);
+                var body = Expression.Call(Expression.Constant(this), method, Expression.Convert(param, typeof(object)));
+                var handler = Expression.Lambda(handlerType, body, param).Compile();
+                this.lateMenuSceneLoadedFreshHandler = handler;
+                eventInfo.AddEventHandler(null, handler);
+            }
+            catch (Exception ex) {
+                Plugin.Log?.Error("Failed to subscribe to BSEvents.lateMenuSceneLoadedFresh: " + ex);
+            }
+        }
+
+        private void UnsubscribeLateMenuSceneLoadedFresh()
+        {
+            try {
+                var eventInfo = typeof(BSEvents).GetEvent("lateMenuSceneLoadedFresh", BindingFlags.Public | BindingFlags.Static);
+                if (eventInfo == null) {
+                    Plugin.Log?.Warn("BSEvents.lateMenuSceneLoadedFresh event was not found.");
+                    return;
+                }
+                var handler = this.lateMenuSceneLoadedFreshHandler;
+                if (handler != null) {
+                    eventInfo.RemoveEventHandler(null, handler);
+                    this.lateMenuSceneLoadedFreshHandler = null;
+                }
+            }
+            catch (Exception ex) {
+                Plugin.Log?.Error("Failed to unsubscribe from BSEvents.lateMenuSceneLoadedFresh: " + ex);
+            }
         }
 
         private static readonly HashSet<TMP_FontAsset> s_fonts = new HashSet<TMP_FontAsset>();
@@ -133,7 +176,7 @@ namespace FontNao_ru
         [OnEnable]
         public void OnEnable()
         {
-            BSEvents.lateMenuSceneLoadedFresh += this.BSEvents_lateMenuSceneLoadedFresh;
+            this.SubscribeLateMenuSceneLoadedFresh();
             this.ApplyHarmonyPatches();
         }
 
@@ -146,7 +189,7 @@ namespace FontNao_ru
         public void OnDisable()
         {
             this.RemoveHarmonyPatches();
-            BSEvents.lateMenuSceneLoadedFresh -= this.BSEvents_lateMenuSceneLoadedFresh;
+            this.UnsubscribeLateMenuSceneLoadedFresh();
         }
 
         /*

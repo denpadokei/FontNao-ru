@@ -1,5 +1,6 @@
 # FontNao-ru
 フォントなお～る
+Beat Saber 1.44.1 / 1.47.0 対応
 
 ## フォントの変更
 UserData\FontNao_ru\FontAssets\FallBack  
